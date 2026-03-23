@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 80" fill="none">
+  <!-- House icon -->
+  <path d="M28 38L44 22L60 38" stroke="#D4A853" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 36V54H56V36" stroke="#D4A853" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M42 54V44H50V54" stroke="#D4A853" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Small heart inside house -->
+  <path d="M44 35C44 35 41 32 41 30.5C41 29 42.2 28 43.5 28C44.3 28 44.8 28.5 44 29.5C44 28.5 44.7 28 45.5 28C46.8 28 48 29 47 30.5C47 32 44 35 44 35Z" fill="#C4654A" opacity="0.7"/>
+  <!-- Text: A -->
+  <text x="76" y="42" font-family="Georgia, 'Playfair Display', serif" font-size="14" font-weight="400" letter-spacing="6" fill="#D4A853">A</text>
+  <!-- Text: CASA INTEIRA -->
+  <text x="76" y="58" font-family="Georgia, 'Playfair Display', serif" font-size="28" font-weight="700" letter-spacing="3" fill="#FFFFFF">CASA</text>
+  <text x="186" y="58" font-family="Georgia, 'Playfair Display', serif" font-size="28" font-style="italic" font-weight="400" letter-spacing="3" fill="#D4A853">INTEIRA</text>
+</svg>

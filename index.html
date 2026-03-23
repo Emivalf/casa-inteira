@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casa Inteira — Comunidade de Mães com Propósito</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #FAF6F1;
+            --warm-white: #FFFCF8;
+            --dark: #1A1714;
+            --dark-soft: #2D2A26;
+            --text: #3D3833;
+            --text-soft: #6B6560;
+            --accent: #C4654A;
+            --accent-hover: #A84F38;
+            --sage: #7A9E7E;
+            --sage-light: #E8F0E9;
+            --gold: #D4A853;
+            --gold-light: #FBF3E0;
+            --lilac: #B8A9C9;
+            --lilac-light: #F0EBF5;
+            --coral-light: #FDE8E0;
+            --border: #E8E2DA;
+        }
+
+        * { margin:0; padding:0; box-sizing:border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background: var(--cream);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        .serif { font-family: 'Playfair Display', serif; }
+        img { max-width: 100%; height: auto; }
+
+        /* ===== CTA BUTTONS ===== */
+        .cta-btn {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 1.05rem;
+            padding: 20px 48px;
+            border-radius: 60px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(196,101,74,0.25);
+        }
+        .cta-btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(196,101,74,0.35);
+        }
+        .cta-btn-dark {
+            background: var(--dark);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+        }
+        .cta-btn-dark:hover {
+            background: #333;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+        }
+        .cta-btn-gold {
+            background: var(--gold);
+            color: var(--dark);
+            box-shadow: 0 8px 24px rgba(212,168,83,0.3);
+        }
+        .cta-btn-gold:hover {
+            background: #C49A42;
+        }
+        .cta-micro {
+            display: block;
+            margin-top: 14px;
+            font-size: 0.85rem;
+            color: var(--text-soft);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            background: var(--dark);
+            color: white;
+            padding: 0;
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .hero-bg {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url('WhatsApp Image 2025-11-09 at 16.09.38 (2).jpeg');
+            background-size: cover;
+            background-position: center top;
+            opacity: 0.3;
+            filter: blur(1px);
+            pointer-events: none;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(180deg, rgba(26,23,20,0.3) 0%, rgba(26,23,20,0.55) 50%, rgba(26,23,20,0.75) 100%);
+            pointer-events: none;
+        }
+        .hero-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            padding: 100px 24px 60px;
+        }
+        .hero-badge {
+            display: inline-block;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 50px;
+            padding: 8px 24px;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 32px;
+            color: var(--gold);
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.4rem, 5.5vw, 4rem);
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 24px;
+        }
+        .hero h1 em {
+            font-style: italic;
+            color: var(--gold);
+        }
+        .hero-sub {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.7);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+        }
+        .hero .cta-btn { margin-bottom: 0; }
+
+        /* ===== STATS BAR ===== */
+        .stats-bar {
+            background: white;
+            padding: 40px 24px;
+            border-bottom: 1px solid var(--border);
+        }
+        .stats-grid {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            text-align: center;
+        }
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-soft);
+            margin-top: 4px;
+        }
+
+        /* ===== GENERAL SECTIONS ===== */
+        section { padding: 80px 24px; }
+        .inner { max-width: 800px; margin: 0 auto; }
+        .inner-wide { max-width: 1100px; margin: 0 auto; }
+        .section-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        /* ===== PAIN ===== */
+        .pain { background: var(--warm-white); }
+        .pain-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+        .pain-card {
+            background: white;
+            border-radius: 16px;
+            padding: 28px;
+            border-left: 4px solid var(--accent);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+        }
+        .pain-card h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+        .pain-card p {
+            font-size: 0.9rem;
+            color: var(--text-soft);
+        }
+
+        /* ===== SOLUTION / ABOUT ===== */
+        .about {
+            background: var(--cream);
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-top: 40px;
+        }
+        .about-img {
+            border-radius: 20px;
+            box-shadow: 12px 12px 0 var(--sage-light);
+        }
+        .about-text p {
+            font-size: 1.05rem;
+            color: var(--text-soft);
+            margin-bottom: 16px;
+        }
+
+        /* ===== DELIVERABLES ===== */
+        .deliverables {
+            background: var(--dark);
+            color: white;
+        }
+        .deliverables h2 { color: white; }
+        .deliverables .section-label { color: var(--gold); }
+        .del-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 48px;
+        }
+        .del-card {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 36px 28px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        .del-card:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-4px);
+        }
+        .del-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin: 0 auto 20px;
+        }
+        .del-icon-coral { background: rgba(196,101,74,0.2); }
+        .del-icon-sage { background: rgba(122,158,126,0.2); }
+        .del-icon-gold { background: rgba(212,168,83,0.2); }
+        .del-icon-lilac { background: rgba(184,169,201,0.2); }
+        .del-card h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            margin-bottom: 10px;
+            color: white;
+        }
+        .del-card p {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.6);
+            line-height: 1.6;
+        }
+        .del-card .del-tag {
+            display: inline-block;
+            margin-top: 14px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 50px;
+            background: rgba(255,255,255,0.1);
+            color: var(--gold);
+        }
+
+        /* ===== MODULES ===== */
+        .modules { background: var(--warm-white); }
+        .mod-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 48px;
+        }
+        .mod-card {
+            background: white;
+            border-radius: 16px;
+            padding: 0;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+        .mod-card:hover {
+            box-shadow: 0 12px 32px rgba(0,0,0,0.06);
+            transform: translateY(-3px);
+        }
+        .mod-header {
+            padding: 20px 24px;
+            font-family: 'Playfair Display', serif;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        .mod-h-1 { background: var(--coral-light); color: var(--accent); }
+        .mod-h-2 { background: var(--sage-light); color: var(--sage); }
+        .mod-h-3 { background: var(--lilac-light); color: var(--lilac); }
+        .mod-h-4 { background: var(--gold-light); color: var(--gold); }
+        .mod-body {
+            padding: 24px;
+        }
+        .mod-body h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        .mod-body p {
+            font-size: 0.9rem;
+            color: var(--text-soft);
+        }
+        .mod-body ul {
+            list-style: none;
+            margin-top: 12px;
+        }
+        .mod-body ul li {
+            padding: 6px 0;
+            padding-left: 20px;
+            position: relative;
+            font-size: 0.88rem;
+            color: var(--text-soft);
+        }
+        .mod-body ul li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: 700;
+        }
+        .mod-bonus {
+            background: linear-gradient(135deg, var(--dark), #3D302A);
+            color: white;
+            border: none;
+        }
+        .mod-bonus .mod-header {
+            background: rgba(212,168,83,0.2);
+            color: var(--gold);
+        }
+        .mod-bonus .mod-body h3 { color: white; }
+        .mod-bonus .mod-body p, .mod-bonus .mod-body ul li { color: rgba(255,255,255,0.7); }
+        .mod-bonus .mod-body ul li::before { color: var(--gold); }
+
+        /* ===== METHODOLOGY ===== */
+        .methodology { background: var(--cream); }
+        .meth-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-top: 40px;
+        }
+        .meth-card {
+            text-align: center;
+            padding: 32px 16px;
+            background: white;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+        .meth-card .meth-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--sage-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 16px;
+        }
+        .meth-card h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            margin-bottom: 6px;
+        }
+        .meth-card p {
+            font-size: 0.82rem;
+            color: var(--text-soft);
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials {
+            background: var(--warm-white);
+        }
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-top: 40px;
+        }
+        .test-card {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            border: 1px solid var(--border);
+            position: relative;
+        }
+        .test-card::before {
+            content: '"';
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: var(--accent);
+            opacity: 0.2;
+            position: absolute;
+            top: 12px;
+            left: 24px;
+            line-height: 1;
+        }
+        .test-card blockquote {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--text);
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 1;
+        }
+        .test-author {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent);
+        }
+        .test-author span {
+            font-weight: 400;
+            color: var(--text-soft);
+        }
+        .stars {
+            color: var(--gold);
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+
+        /* ===== FOR WHO ===== */
+        .for-who { background: var(--cream); }
+        .fw-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-top: 40px;
+        }
+        .fw-col {
+            padding: 36px;
+            border-radius: 16px;
+        }
+        .fw-yes {
+            background: var(--sage-light);
+            border: 2px solid var(--sage);
+        }
+        .fw-no {
+            background: var(--coral-light);
+            border: 2px solid var(--accent);
+        }
+        .fw-col h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+        .fw-col ul { list-style: none; }
+        .fw-col ul li {
+            padding: 10px 0;
+            padding-left: 28px;
+            position: relative;
+            font-size: 0.95rem;
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+        }
+        .fw-yes ul li::before { content: "✓"; position: absolute; left: 0; color: var(--sage); font-weight: 700; }
+        .fw-no ul li::before { content: "✕"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+
+        /* ===== PRICING ===== */
+        .pricing {
+            background: linear-gradient(160deg, var(--dark) 0%, #2C2520 100%);
+            color: white;
+            text-align: center;
+        }
+        .pricing h2 { color: white; }
+        .pricing .section-label { color: var(--gold); }
+        .price-card {
+            max-width: 580px;
+            margin: 48px auto 0;
+            background: white;
+            color: var(--text);
+            border-radius: 24px;
+            padding: 48px 40px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 24px 64px rgba(0,0,0,0.3);
+        }
+        .price-card::before {
+            content: 'MAIS POPULAR';
+            position: absolute;
+            top: 20px;
+            right: -32px;
+            background: var(--accent);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 6px 40px;
+            transform: rotate(45deg);
+        }
+        .price-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .price-desc {
+            font-size: 0.95rem;
+            color: var(--text-soft);
+            margin-bottom: 24px;
+        }
+        .price-old {
+            font-size: 1.1rem;
+            color: var(--text-soft);
+            text-decoration: line-through;
+        }
+        .price-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.6rem;
+            font-weight: 800;
+            color: var(--dark);
+            line-height: 1;
+            margin: 8px 0;
+        }
+        .price-value small { font-size: 1.4rem; }
+        .price-installments {
+            font-size: 1rem;
+            color: var(--text-soft);
+            margin-bottom: 28px;
+        }
+        .price-list {
+            list-style: none;
+            text-align: left;
+            margin: 28px 0;
+            border-top: 1px solid var(--border);
+        }
+        .price-list li {
+            padding: 14px 0;
+            padding-left: 32px;
+            position: relative;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.95rem;
+        }
+        .price-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--sage);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .price-list li strong { color: var(--dark); }
+        .guarantee-box {
+            margin-top: 24px;
+            padding: 20px;
+            background: var(--sage-light);
+            border-radius: 12px;
+            text-align: center;
+        }
+        .guarantee-box strong {
+            display: block;
+            font-size: 1rem;
+            margin-bottom: 4px;
+            color: var(--sage);
+        }
+        .guarantee-box p {
+            font-size: 0.88rem;
+            color: var(--text-soft);
+        }
+        .payment-icons {
+            margin-top: 20px;
+            font-size: 0.82rem;
+            color: var(--text-soft);
+        }
+
+        /* ===== FAQ ===== */
+        .faq { background: var(--warm-white); }
+        .faq-item {
+            border-bottom: 1px solid var(--border);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .faq-q {
+            padding: 24px 0;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+        .faq-q::after {
+            content: "+";
+            font-size: 1.5rem;
+            color: var(--accent);
+            transition: transform 0.3s;
+            flex-shrink: 0;
+        }
+        .faq-item.open .faq-q::after { transform: rotate(45deg); }
+        .faq-a {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s, padding 0.3s;
+            color: var(--text-soft);
+            font-size: 0.95rem;
+        }
+        .faq-item.open .faq-a {
+            max-height: 300px;
+            padding-bottom: 24px;
+        }
+
+        /* ===== FINAL CTA ===== */
+        .final-cta {
+            background: var(--cream);
+            text-align: center;
+            padding: 100px 24px;
+        }
+        .final-cta h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+        }
+        .final-cta p {
+            font-size: 1.1rem;
+            color: var(--text-soft);
+            max-width: 550px;
+            margin: 16px auto 40px;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--dark);
+            color: rgba(255,255,255,0.4);
+            text-align: center;
+            padding: 32px 24px;
+            font-size: 0.82rem;
+        }
+        footer a { color: rgba(255,255,255,0.5); }
+
+        /* ===== STICKY ===== */
+        .sticky {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            background: white;
+            padding: 14px 24px;
+            box-shadow: 0 -4px 24px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            z-index: 100;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+        .sticky.visible { transform: translateY(0); }
+        .sticky-text { font-size: 0.95rem; }
+        .sticky-text strong { color: var(--dark); }
+        .sticky .cta-btn { padding: 14px 32px; font-size: 0.9rem; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .stats-grid { grid-template-columns: 1fr; gap: 16px; }
+            .about-grid { grid-template-columns: 1fr; }
+            .meth-grid { grid-template-columns: repeat(2, 1fr); }
+            .fw-grid { grid-template-columns: 1fr; }
+            .mod-grid { grid-template-columns: 1fr; }
+            .sticky-text { display: none; }
+            .hero h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-inner">
+        <img src="logo.svg" alt="A Casa Inteira" style="max-width:300px; margin-bottom:32px;">
+        <div class="hero-badge">Comunidade para Mães com Propósito</div>
+        <h1>Você não precisa<br>dar conta de tudo<br><em>sozinha.</em></h1>
+        <p class="hero-sub">
+            A <strong>Casa Inteira</strong> é uma comunidade com 10 módulos, lives semanais e ferramentas práticas para mães que querem criar filhos com <strong>clareza</strong>, cuidar de si mesmas e viver uma maternidade com mais <strong>leveza</strong> e <strong>fé</strong>.
+        </p>
+        <a href="#preco" class="cta-btn">Quero transformar minha maternidade</a>
+    </div>
+</section>
+
+<!-- ===== STATS ===== -->
+<div class="stats-bar">
+    <div class="stats-grid">
+        <div>
+            <div class="stat-number">10</div>
+            <div class="stat-label">Módulos completos</div>
+        </div>
+        <div>
+            <div class="stat-number">50+</div>
+            <div class="stat-label">Aulas práticas</div>
+        </div>
+        <div>
+            <div class="stat-number">7</div>
+            <div class="stat-label">Dias de garantia</div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== PAIN ===== -->
+<section class="pain">
+    <div class="inner">
+        <div class="section-label">Você se identifica?</div>
+        <h2>Se você já sentiu que a maternidade está te <em class="serif">engolindo</em>...</h2>
+        <div class="pain-cards">
+            <div class="pain-card">
+                <h4>"Sinto que estou falhando"</h4>
+                <p>Faz tudo o que pode, mas a culpa nunca vai embora.</p>
+            </div>
+            <div class="pain-card">
+                <h4>"Não tenho 5 minutos para mim"</h4>
+                <p>A rotina engoliu seu tempo, sua energia e sua identidade.</p>
+            </div>
+            <div class="pain-card">
+                <h4>"Grito mais do que gostaria"</h4>
+                <p>E depois vem a culpa. E o ciclo recomeça. Todo dia.</p>
+            </div>
+            <div class="pain-card">
+                <h4>"Meu casamento virou sociedade"</h4>
+                <p>Só falam de filhos, contas e logística. A conexão sumiu.</p>
+            </div>
+            <div class="pain-card">
+                <h4>"Quero educar com fé"</h4>
+                <p>Mas não sabe por onde começar na rotina caótica.</p>
+            </div>
+            <div class="pain-card">
+                <h4>"Me sinto sozinha"</h4>
+                <p>Ninguém entende de verdade o que você está passando.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="about">
+    <div class="inner-wide">
+        <div class="about-grid">
+            <img src="WhatsApp Image 2025-11-09 at 16.09.38 (2).jpeg" alt="Luana Souza O. Ribeiro — Psicóloga, mãe de 3 e cristã" class="about-img">
+            <div class="about-text">
+                <div class="section-label">Quem é a Luana</div>
+                <h2>Mãe de 3, psicóloga e cristã — alguém que <em class="serif">entende</em> você</h2>
+                <p>Luana Souza O. Ribeiro é <strong>mãe de 3 filhos</strong>, <strong>psicóloga</strong> e <strong>cristã</strong>. Essas três dimensões não são apenas parte da sua vida — são o alicerce de tudo que ela ensina na Casa Inteira.</p>
+                <p>Como psicóloga, sua metodologia combina <strong>neurociência do desenvolvimento infantil</strong>, <strong>Terapia Cognitivo-Comportamental (TCC)</strong>, <strong>disciplina positiva</strong> e <strong>inteligência emocional</strong>. Como mãe de 3, ela vive na prática tudo que ensina. Como cristã, a <strong>fé e os princípios bíblicos</strong> permeiam cada módulo — porque criar filhos com propósito começa com raízes firmes.</p>
+                <p>A Casa Inteira nasceu de uma verdade simples: <strong>mãe não precisa dar conta de tudo — precisa de apoio certo.</strong></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== DELIVERABLES ===== -->
+<section class="deliverables">
+    <div class="inner-wide">
+        <div class="section-label">O que você recebe</div>
+        <h2>Tudo isso está incluído<br>na sua <em class="serif" style="color:var(--gold)">Casa Inteira</em></h2>
+        <div class="del-grid">
+            <div class="del-card">
+                <div class="del-icon del-icon-coral">📹</div>
+                <h4>50+ Aulas Gravadas</h4>
+                <p>Aulas curtas (15-25 min) organizadas em 10 módulos. Assista no seu ritmo, quantas vezes quiser.</p>
+                <span class="del-tag">Acesso por 12 meses</span>
+            </div>
+            <div class="del-card">
+                <div class="del-icon del-icon-sage">👩‍👩‍👧‍👦</div>
+                <h4>Comunidade Exclusiva</h4>
+                <p>Grupo fechado de mães para trocar experiências, tirar dúvidas e se apoiar. Você nunca mais vai se sentir sozinha.</p>
+                <span class="del-tag">Acesso imediato</span>
+            </div>
+            <div class="del-card">
+                <div class="del-icon del-icon-gold">🎥</div>
+                <h4>Lives Semanais</h4>
+                <p>Encontros ao vivo com a Luana toda semana. Tire dúvidas, receba orientação e se conecte com outras mães.</p>
+                <span class="del-tag">Gravação disponível</span>
+            </div>
+            <div class="del-card">
+                <div class="del-icon del-icon-lilac">📋</div>
+                <h4>Planners & Checklists</h4>
+                <p>Ferramentas práticas para rotina, devocional, treino, enxoval e organização da casa. Prontos para imprimir.</p>
+                <span class="del-tag">Download imediato</span>
+            </div>
+            <div class="del-card">
+                <div class="del-icon del-icon-coral">🗣️</div>
+                <h4>Q&A Mensal ao Vivo</h4>
+                <p>Sessão exclusiva de perguntas e respostas para resolver suas dúvidas mais específicas diretamente com a Luana.</p>
+                <span class="del-tag">Exclusivo membros</span>
+            </div>
+            <div class="del-card">
+                <div class="del-icon del-icon-sage">🎁</div>
+                <h4>Bônus: Kit SOS Birras & Telas</h4>
+                <p>Vídeo-aula de 20 min + cartões PDF + áudio calm-down para interromper crises em 5 minutos. Valor: R$97 — incluso grátis.</p>
+                <span class="del-tag">Bônus R$ 97</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== MODULES ===== -->
+<section class="modules">
+    <div class="inner-wide">
+        <div style="text-align:center;">
+            <div class="section-label">Conteúdo completo</div>
+            <h2>10 módulos que cobrem <em class="serif">tudo</em> que uma mãe precisa</h2>
+        </div>
+        <div class="mod-grid">
+            <div class="mod-card">
+                <div class="mod-header mod-h-1">Módulo 1</div>
+                <div class="mod-body">
+                    <h3>Desenvolvimento Infantil</h3>
+                    <p>Criando com Clareza e Amor</p>
+                    <ul>
+                        <li>Neurociência do cérebro infantil</li>
+                        <li>Como lidar com birras sem gritar</li>
+                        <li>Disciplina positiva na prática</li>
+                        <li>Validação emocional e co-regulação</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mod-card">
+                <div class="mod-header mod-h-2">Módulo 2</div>
+                <div class="mod-body">
+                    <h3>Rotina & Organização</h3>
+                    <p>Casa e mente em ordem</p>
+                    <ul>
+                        <li>Micro-hábitos que transformam a rotina</li>
+                        <li>Processualização da vida em família</li>
+                        <li>Planilhas e checklists prontos</li>
+                        <li>O ritual 5-5-5 para manhãs em paz</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mod-card">
+                <div class="mod-header mod-h-3">Módulo 3</div>
+                <div class="mod-body">
+                    <h3>Desenvolvimento da Mãe</h3>
+                    <p>Você antes de ser mãe</p>
+                    <ul>
+                        <li>Ansiedade e culpa materna</li>
+                        <li>Autocuidado sem culpa</li>
+                        <li>Identidade além da maternidade</li>
+                        <li>Escala de estresse + planner pessoal</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mod-card">
+                <div class="mod-header mod-h-4">Módulo 4</div>
+                <div class="mod-body">
+                    <h3>Vida Espiritual</h3>
+                    <p>Fé na rotina caótica</p>
+                    <ul>
+                        <li>Devocional prático de 5 minutos</li>
+                        <li>Oração em família</li>
+                        <li>12 áudios devocionais + playlist</li>
+                        <li>Manter Deus no centro da casa</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mod-card">
+                <div class="mod-header mod-h-1">Módulo 5</div>
+                <div class="mod-body">
+                    <h3>Casamento</h3>
+                    <p>Amor que Resiste ao Caos</p>
+                    <ul>
+                        <li>7 conversas que renovam a relação</li>
+                        <li>Reconexão conjugal pós-filhos</li>
+                        <li>Check-in conjugal semanal</li>
+                        <li>Comunicação sem brigas</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mod-card">
+                <div class="mod-header mod-h-2">Módulo 6</div>
+                <div class="mod-body">
+                    <h3>Vida Fitness & Saudável</h3>
+                    <p>Corpo ativo, energia de sobra</p>
+                    <ul>
+                        <li>5 circuitos de 15 min sem equipamento</li>
+                        <li>Ajustes pós-parto</li>
+                        <li>Receitas "Prato Único" (10 min)</li>
+                        <li>Tracker de água + treino</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mod-card">
+                <div class="mod-header mod-h-3">Módulo 7</div>
+                <div class="mod-body">
+                    <h3>Ensinando Deus aos Filhos</h3>
+                    <p>Fé que se vive em casa</p>
+                    <ul>
+                        <li>Transmitir valores com amor</li>
+                        <li>Devocional infantil prático</li>
+                        <li>Histórias bíblicas para o dia a dia</li>
+                        <li>Sem imposição, com conexão</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mod-card">
+                <div class="mod-header mod-h-4">Módulo 8</div>
+                <div class="mod-body">
+                    <h3>Gravidez, Parto e Puerpério</h3>
+                    <p>Tudo que ninguém te conta</p>
+                    <ul>
+                        <li>Preparação real para o parto</li>
+                        <li>Puerpério sem romantização</li>
+                        <li>Saúde mental pós-parto</li>
+                        <li>Rede de apoio prática</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mod-card">
+                <div class="mod-header mod-h-1">Módulo 9</div>
+                <div class="mod-body">
+                    <h3>Os 3 Primeiros Meses</h3>
+                    <p>Sobrevivendo (e curtindo) o começo</p>
+                    <ul>
+                        <li>Amamentação sem culpa</li>
+                        <li>Sono do bebê: o que funciona</li>
+                        <li>Rotina dos primeiros 100 dias</li>
+                        <li>Quando pedir ajuda</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mod-card">
+                <div class="mod-header mod-h-2">Módulo 10</div>
+                <div class="mod-body">
+                    <h3>Enxoval & Questões Práticas</h3>
+                    <p>Só o que realmente importa</p>
+                    <ul>
+                        <li>Checklist de enxoval essencial</li>
+                        <li>O que comprar vs. o que é supérfluo</li>
+                        <li>Organização do quarto do bebê</li>
+                        <li>Decisões práticas sem stress</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mod-card mod-bonus" style="grid-column: span 2;">
+                <div class="mod-header">Módulo Extra — Bônus</div>
+                <div class="mod-body">
+                    <h3>Comunidade Viva</h3>
+                    <p>O coração da Casa Inteira. Aqui você encontra o que nenhum curso sozinho oferece: conexão real.</p>
+                    <ul>
+                        <li>Lives semanais com a Luana</li>
+                        <li>Q&A mensal exclusivo</li>
+                        <li>Networking entre mães</li>
+                        <li>Suporte contínuo e acolhimento</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== METHODOLOGY ===== -->
+<section class="methodology">
+    <div class="inner-wide">
+        <div style="text-align:center;">
+            <div class="section-label">Fundamentação</div>
+            <h2>Nosso <em class="serif">método</em></h2>
+            <p style="color:var(--text-soft); max-width:550px; margin:0 auto;">Não é achismo. É ciência + fé + experiência real de quem vive a maternidade todo dia.</p>
+        </div>
+        <div class="meth-grid">
+            <div class="meth-card">
+                <div class="meth-avatar">🧠</div>
+                <h4>Neurociência</h4>
+                <p>Entenda o cérebro do seu filho para criar com empatia e co-regulação emocional</p>
+            </div>
+            <div class="meth-card">
+                <div class="meth-avatar">💭</div>
+                <h4>TCC</h4>
+                <p>Terapia Cognitivo-Comportamental aplicada à maternidade — mude padrões e reduza ansiedade</p>
+            </div>
+            <div class="meth-card">
+                <div class="meth-avatar">🌱</div>
+                <h4>Disciplina Positiva</h4>
+                <p>Firmeza com empatia — limites claros sem gritos, castigos ou culpa</p>
+            </div>
+            <div class="meth-card">
+                <div class="meth-avatar">✝️</div>
+                <h4>Fé Cristã</h4>
+                <p>Princípios bíblicos aplicados à criação, ao casamento e à vida em família</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="testimonials">
+    <div class="inner-wide">
+        <div style="text-align:center;">
+            <div class="section-label">Depoimentos</div>
+            <h2>O que as mães estão <em class="serif">dizendo</em></h2>
+        </div>
+        <div class="test-grid">
+            <div class="test-card">
+                <div class="stars">★★★★★</div>
+                <blockquote>"Eu achava que precisava gritar para meu filho me ouvir. Hoje ele me respeita mais — e eu me respeito também. O módulo de disciplina mudou tudo."</blockquote>
+                <div class="test-author">Camila R. <span>— mãe do Pedro, 4 anos</span></div>
+            </div>
+            <div class="test-card">
+                <div class="stars">★★★★★</div>
+                <blockquote>"O módulo de casamento salvou minha relação. A gente voltou a conversar de verdade, não só sobre as crianças. Meu marido até pediu para assistir junto."</blockquote>
+                <div class="test-author">Fernanda M. <span>— mãe da Alice e do Lucas</span></div>
+            </div>
+            <div class="test-card">
+                <div class="stars">★★★★★</div>
+                <blockquote>"Finalmente encontrei um espaço onde posso ser honesta sobre a maternidade sem ser julgada. A comunidade é incrível. Me sinto acolhida toda semana."</blockquote>
+                <div class="test-author">Juliana S. <span>— mãe de primeira viagem</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FOR WHO ===== -->
+<section class="for-who">
+    <div class="inner">
+        <div style="text-align:center;">
+            <div class="section-label">Para quem é</div>
+            <h2>A Casa Inteira é para você?</h2>
+        </div>
+        <div class="fw-grid">
+            <div class="fw-col fw-yes">
+                <h3 style="color:var(--sage);">Sim, é para você</h3>
+                <ul>
+                    <li>Quer criar filhos emocionalmente saudáveis</li>
+                    <li>Busca maternidade com fé e propósito</li>
+                    <li>Está cansada de se sentir sozinha</li>
+                    <li>Quer cuidar de si mesma sem culpa</li>
+                    <li>Quer melhorar casamento e rotina</li>
+                    <li>Está grávida ou com filhos pequenos</li>
+                </ul>
+            </div>
+            <div class="fw-col fw-no">
+                <h3 style="color:var(--accent);">Não é para você</h3>
+                <ul>
+                    <li>Busca fórmulas mágicas sem esforço</li>
+                    <li>Não está aberta a mudar padrões</li>
+                    <li>Quer só teoria sem aplicar</li>
+                    <li>Não se identifica com valores de fé</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== PRICING ===== -->
+<section class="pricing" id="preco">
+    <div class="inner">
+        <div class="section-label">Investimento</div>
+        <h2>Invista na mãe que você<br><em class="serif" style="color:var(--gold)">quer ser</em></h2>
+        <div class="price-card">
+            <div class="price-name">Casa Inteira — Acesso Completo</div>
+            <div class="price-desc">Tudo que você precisa para uma maternidade com propósito</div>
+            <div class="price-old">De R$ 1.997</div>
+            <div class="price-value"><small>R$</small> 997</div>
+            <div class="price-installments">ou <strong>12x de R$ 97,08</strong> no cartão</div>
+            <ul class="price-list">
+                <li><strong>10 módulos completos</strong> com 50+ aulas gravadas</li>
+                <li><strong>Comunidade exclusiva</strong> de mães</li>
+                <li><strong>Lives semanais</strong> com a Luana</li>
+                <li><strong>Q&A mensal</strong> ao vivo</li>
+                <li><strong>Planners, checklists e ferramentas</strong> para imprimir</li>
+                <li><strong>Bônus:</strong> Kit SOS Birras & Telas (R$97)</li>
+                <li><strong>Bônus:</strong> Planner Devocional 5 Minutos (R$27)</li>
+                <li><strong>Bônus:</strong> Mãe Forte 15 Min — treinos rápidos (R$47)</li>
+                <li><strong>Acesso por 12 meses</strong> + atualizações</li>
+            </ul>
+            <a href="#" class="cta-btn" style="width:100%;text-align:center;display:block;">Quero entrar na Casa Inteira</a>
+            <div class="guarantee-box">
+                <strong>Garantia incondicional de 7 dias</strong>
+                <p>Se em 7 dias você sentir que não é para você, devolvemos 100% do investimento. Sem perguntas.</p>
+            </div>
+            <div class="payment-icons">PIX | Cartão de Crédito (até 12x) | Boleto</div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="faq">
+    <div class="inner">
+        <div style="text-align:center;">
+            <div class="section-label">Dúvidas</div>
+            <h2>Perguntas frequentes</h2>
+        </div>
+        <div style="margin-top:40px;">
+            <div class="faq-item">
+                <div class="faq-q">Por quanto tempo tenho acesso?</div>
+                <div class="faq-a">12 meses a todos os módulos, lives, comunidade e materiais. Ao final, renove com condições especiais.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">Funciona para mães de crianças de qual idade?</div>
+                <div class="faq-a">Da gestação até os primeiros 6 anos. Temos módulos específicos para cada fase: gravidez, puerpério, primeiros meses e desenvolvimento infantil.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">Preciso assistir tudo de uma vez?</div>
+                <div class="faq-a">Não! As aulas são curtas (15-25 min) e ficam gravadas. Assista no seu ritmo. As lives também ficam gravadas.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">E se eu não gostar?</div>
+                <div class="faq-a">Garantia de 7 dias. Se não fizer sentido para você, devolvemos 100% — sem perguntas e sem burocracia.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">É baseada em alguma religião?</div>
+                <div class="faq-a">Fundamentada em valores cristãos com princípios bíblicos práticos. O acolhimento é para todas as mães que buscam propósito e fé.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">Posso parcelar?</div>
+                <div class="faq-a">Sim! Até 12x de R$97,08 no cartão. Também aceitamos PIX e boleto à vista.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">Quem é a Luana?</div>
+                <div class="faq-a">Mãe de 3 filhos, psicóloga e cristã. Fundadora da Casa Inteira, sua metodologia combina neurociência, TCC (Terapia Cognitivo-Comportamental), disciplina positiva e princípios bíblicos aplicados à vida em família.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FINAL CTA ===== -->
+<section class="final-cta">
+    <div class="inner">
+        <h2>A maternidade não precisa<br>ser <em class="serif">solitária.</em></h2>
+        <p>Você já faz muito. Agora imagine fazer com apoio, direção e uma comunidade que entende você de verdade.</p>
+        <a href="#preco" class="cta-btn cta-btn-dark">Quero fazer parte da Casa Inteira</a>
+        <span class="cta-micro">Garantia de 7 dias. Parcele em até 12x.</span>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+    <p>Casa Inteira &copy; 2026 — Luana Souza O. Ribeiro | @sribeiro.luana<br>
+    <a href="#">Termos de Uso</a> | <a href="#">Política de Privacidade</a></p>
+</footer>
+
+<!-- ===== STICKY CTA ===== -->
+<div class="sticky" id="sticky">
+    <div class="sticky-text"><strong>Casa Inteira</strong> — 12x R$ 97,08</div>
+    <a href="#preco" class="cta-btn" style="padding:14px 32px;font-size:0.9rem;">Quero fazer parte</a>
+</div>
+
+<script>
+// FAQ
+document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => q.parentElement.classList.toggle('open'));
+});
+// Sticky
+const s = document.getElementById('sticky');
+const h = document.querySelector('.hero');
+window.addEventListener('scroll', () => {
+    s.classList.toggle('visible', h.getBoundingClientRect().bottom < 0);
+});
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+        e.preventDefault();
+        const t = document.querySelector(a.getAttribute('href'));
+        if (t) t.scrollIntoView({ behavior: 'smooth' });
+    });
+});
+</script>
+
+</body>
+</html>
